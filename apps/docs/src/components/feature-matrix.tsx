@@ -58,9 +58,6 @@ export function FeatureMatrix() {
 								}
 							>
 								{lib}
-								{i === highlightIndex && (
-									<span className={s.star}>★</span>
-								)}
 							</th>
 						))}
 					</tr>

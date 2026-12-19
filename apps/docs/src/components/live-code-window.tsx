@@ -45,12 +45,8 @@ export function LiveCodeWindow({
 			className={`${s.window} ${className ?? ""}`}
 			style={style}
 		>
-			{/* Traffic lights + tabs + filename */}
+			{/* Tabs + filename */}
 			<div className={s.bar}>
-				<span className={`${s.dot} ${s.dotRed}`} />
-				<span className={`${s.dot} ${s.dotYellow}`} />
-				<span className={`${s.dot} ${s.dotGreen}`} />
-
 				<div className={s.tabs}>
 					{frameworks.map((fw) => {
 						const available = code[fw] !== undefined;

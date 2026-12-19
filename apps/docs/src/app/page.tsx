@@ -1,10 +1,11 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import { Geist, Geist_Mono } from "next/font/google";
 import { SiteNav } from "../components/site-nav";
 import { NpmDownloads } from "../components/stats-badges";
 import { CountUp } from "../components/count-up";
-import { AIPipeline } from "../components/ai-pipeline";
 import { LiveCodeWindow } from "../components/live-code-window";
+import { SwitchDemo } from "../components/switch-demo";
 import { FeatureMatrix } from "../components/feature-matrix";
 import { METADATA } from "../data/benchmarks";
 import s from "./page.module.css";
@@ -15,38 +16,117 @@ const geistMono = Geist_Mono({
 	variable: "--font-geist-mono",
 });
 
-const FEATURES = [
+const REPO = "https://github.com/wire-ui/wire-ui";
+
+const PIPELINE = [
+	{ title: "You ask", text: "Say what you want to build." },
+	{ title: "It reads Wire UI", text: "Through MCP, llms.txt or SKILL.md." },
+	{ title: "It writes the code", text: "With parts and props that exist." },
+	{ title: "You style it", text: "Plain CSS on data-* attributes." },
+	{ title: "You ship", text: "Minutes later, not hours." },
+];
+
+const AI_CARDS = [
 	{
-		icon: "🤖",
-		title: "AI-native",
-		desc: "AI-integrated docs with llms.txt, machine-readable API references, and MCP server support. Built for AI-assisted workflows.",
+		tag: "MCP",
+		title: "An MCP server",
+		text: "Plug Wire UI into Claude, Cursor or any assistant that speaks MCP. It looks up components, parts and props by itself, so nothing is made up or out of date.",
+		href: "/docs/ai/mcp",
 	},
 	{
-		icon: "🎨",
-		title: "Unstyled primitives",
-		desc: "Zero CSS shipped. No design opinions. Every component is a bare building block — you own every pixel.",
+		tag: "llms.txt",
+		title: "Docs a model can read",
+		text: "The whole docs site as plain text, at llms.txt and llms-full.txt. Your tools get clean, structured pages. No scraping, no half-rendered HTML.",
+		href: "/docs/ai/llms-txt",
 	},
 	{
-		icon: "🧩",
-		title: "Compound components",
-		desc: "Complex widgets follow the Component.Part pattern so you control markup order and nesting.",
-	},
-	{
-		icon: "📡",
-		title: "State via data-* attributes",
-		desc: "Every interactive state — hover, focus, active, disabled, open — exposed as a data attribute. Style with plain CSS.",
-	},
-	{
-		icon: "🔁",
-		title: "asChild polymorphism",
-		desc: "Merge all behaviour onto your own element — perfect for router links, icon buttons, and custom wrappers.",
-	},
-	{
-		icon: "✅",
-		title: "Consumer-owned validation",
-		desc: "Form components expose invalidType and errorMessage but never validate internally. Your logic, your rules.",
+		tag: "SKILL.md",
+		title: "Your conventions, written down once",
+		text: "Describe how your team builds things in a SKILL.md. The assistant picks it up, and what it generates looks like your code from the first prompt.",
+		href: "/docs/ai/skill-md",
 	},
 ];
+
+const FEATURES = [
+	{
+		title: "No styles, on purpose",
+		desc: "Every component is a bare building block. How it looks is entirely up to you.",
+	},
+	{
+		title: "Parts you can rearrange",
+		desc: "Bigger components come as Component.Part pieces. Put them in whatever order your markup needs.",
+	},
+	{
+		title: "State you can see",
+		desc: "Hover, focus, open, disabled: each one shows up as a data-* attribute you can style.",
+	},
+	{
+		title: "Bring your own element",
+		desc: "asChild puts the behaviour on your element. Handy for router links and icon buttons.",
+	},
+	{
+		title: "Validation is yours",
+		desc: "Form components show the error state you give them. They never validate behind your back.",
+	},
+	{
+		title: "One API, three frameworks",
+		desc: "Learn it in React and you already know it in Vue and Solid.",
+	},
+];
+
+const TOOLING = [
+	{
+		title: "VS Code extension",
+		dir: "vscode-extension",
+		text: "Autocomplete, hover docs and snippets for every component and hook.",
+	},
+	{
+		title: "ESLint plugin",
+		dir: "eslint-plugin",
+		text: "Flags a part used outside its parent before it reaches review. It catches the AI's mistakes as well as yours.",
+	},
+	{
+		title: "TypeScript plugin",
+		dir: "typescript-plugin",
+		text: "The same editor smarts for anything that runs tsserver.",
+	},
+];
+
+const jsxExample = (pkg: string) => `import { Dropdown } from '@wire-ui/${pkg}'
+
+export const UserMenu = () => (
+  <Dropdown.Root>
+    <Dropdown.Trigger>Open menu</Dropdown.Trigger>
+    <Dropdown.Menu>
+      <a href="/profile">Profile</a>
+      <a href="/settings">Settings</a>
+      <a href="/signout">Sign out</a>
+    </Dropdown.Menu>
+  </Dropdown.Root>
+)`;
+
+const CODE = {
+	react: jsxExample("react"),
+	vue: `<script setup lang="ts">
+import {
+  DropdownRoot,
+  DropdownTrigger,
+  DropdownMenu,
+} from '@wire-ui/vue'
+</script>
+
+<template>
+  <DropdownRoot>
+    <DropdownTrigger>Open menu</DropdownTrigger>
+    <DropdownMenu>
+      <a href="/profile">Profile</a>
+      <a href="/settings">Settings</a>
+      <a href="/signout">Sign out</a>
+    </DropdownMenu>
+  </DropdownRoot>
+</template>`,
+	solid: jsxExample("solid"),
+};
 
 const delay = (seconds: number) =>
 	({ "--d": `${seconds}s` }) as React.CSSProperties;
@@ -285,212 +365,242 @@ export default function HomePage() {
 				</div>
 			</section>
 
-			<hr className={s.divider} />
-
-			{/* ── Section 2 · AI Pipeline ────────────────────────── */}
-			<AIPipeline />
-
-			<hr className={s.divider} />
-
-			{/* ── Section 3 · DX ───────────────────────────────────── */}
-			<section className={s.section}>
-				<div className={s.dxGrid}>
-					<div>
-						<p className={s.sectionLabel}>Developer experience</p>
-						<h2 className={s.sectionHeading}>
-							Developer experience
-							<br />
-							to love
+			{/* ── Built for AI ─────────────────────────────────────── */}
+			<div
+				id="ai"
+				className={s.band}
+			>
+				<section className={`${s.container} ${s.section}`}>
+					<div className={s.sectionHead}>
+						<div className={s.eyebrow}>Built for AI</div>
+						<h2 className={s.heading}>
+							Your assistant reads the manual, so you don&apos;t
+							have to paste it in.
 						</h2>
-						<p
-							className={s.sectionSub}
-							style={{ margin: "0 0 2rem", textAlign: "left" }}
-						>
-							Develop with an open, thought-out API that stays out
-							of your way.
+						<p className={s.lede}>
+							Most component libraries were written for people who
+							read docs. We wrote ours for the tools that write
+							your code as well.
 						</p>
-						<div className={s.dxFeatures}>
-							{FEATURES.map((f) => (
-								<div key={f.title} className={s.dxFeature}>
-									<div className={s.dxFeatureIcon}>
-										{f.icon}
-									</div>
-									<div>
-										<div className={s.dxFeatureTitle}>
-											{f.title}
-										</div>
-										<div className={s.dxFeatureDesc}>
-											{f.desc}
-										</div>
-									</div>
-								</div>
-							))}
-						</div>
 					</div>
 
-					{/* Code window — right column */}
-					<LiveCodeWindow
-						style={{ position: "sticky", top: "80px" }}
-						code={{
-							react: `import { Dropdown } from '@wire-ui/react'
+					<ol className={s.pipeline}>
+						{PIPELINE.map((step, i) => (
+							<Fragment key={step.title}>
+								{i > 0 && (
+									<li
+										className={s.wire}
+										aria-hidden
+									/>
+								)}
+								<li className={s.step}>
+									<span className={s.stepNo}>0{i + 1}</span>
+									<span className={s.stepTitle}>
+										{step.title}
+									</span>
+									<span className={s.stepText}>
+										{step.text}
+									</span>
+								</li>
+							</Fragment>
+						))}
+					</ol>
 
-export const UserMenu = () => {
-  const handleSelect = (action: string) => {
-    console.log('selected:', action)
-  }
+					<div className={s.cards}>
+						{AI_CARDS.map((card) => (
+							<Link
+								key={card.tag}
+								href={card.href}
+								className={s.card}
+							>
+								<span className={s.cardTag}>{card.tag}</span>
+								<h3 className={s.cardTitle}>{card.title}</h3>
+								<p className={s.cardText}>{card.text}</p>
+								<span className={s.cardMore}>
+									Read the guide →
+								</span>
+							</Link>
+						))}
+					</div>
+				</section>
+			</div>
 
-  return (
-    <Dropdown.Root>
-      <Dropdown.Trigger>Open Menu</Dropdown.Trigger>
-      <Dropdown.Menu>
-        <div onClick={() => handleSelect('profile')}>Profile</div>
-        <div onClick={() => handleSelect('settings')}>Settings</div>
-        <div onClick={() => handleSelect('signout')}>Sign out</div>
-      </Dropdown.Menu>
-    </Dropdown.Root>
-  )
-}`,
-							vue: `<script setup lang="ts">
-import { DropdownRoot, DropdownTrigger, DropdownMenu } from '@wire-ui/vue'
+			{/* ── Developer experience ─────────────────────────────── */}
+			<section className={`${s.container} ${s.section} ${s.dx}`}>
+				<div className={s.dxCol}>
+					<div className={s.sectionHead}>
+						<div className={s.eyebrow}>
+							For the person at the keyboard
+						</div>
+						<h2 className={s.heading}>
+							An API that stays out of your way.
+						</h2>
+						<p className={s.lede}>
+							We handle the behaviour and the accessibility.
+							Markup, styles and validation stay in your hands.
+						</p>
+					</div>
+					<div className={s.features}>
+						{FEATURES.map((f) => (
+							<div key={f.title}>
+								<div className={s.featureTitle}>{f.title}</div>
+								<div className={s.featureText}>{f.desc}</div>
+							</div>
+						))}
+					</div>
+				</div>
 
-const handleSelect = (action: string) => {
-  console.log('selected:', action)
-}
-</script>
-
-<template>
-  <DropdownRoot>
-    <DropdownTrigger>Open Menu</DropdownTrigger>
-    <DropdownMenu>
-      <div @click="handleSelect('profile')">Profile</div>
-      <div @click="handleSelect('settings')">Settings</div>
-      <div @click="handleSelect('signout')">Sign out</div>
-    </DropdownMenu>
-  </DropdownRoot>
-</template>`,
-							solid: `import { Dropdown } from '@wire-ui/solid'
-
-export const UserMenu = () => {
-  const handleSelect = (action: string) => {
-    console.log('selected:', action)
-  }
-
-  return (
-    <Dropdown.Root>
-      <Dropdown.Trigger>Open Menu</Dropdown.Trigger>
-      <Dropdown.Menu>
-        <div onClick={() => handleSelect('profile')}>Profile</div>
-        <div onClick={() => handleSelect('settings')}>Settings</div>
-        <div onClick={() => handleSelect('signout')}>Sign out</div>
-      </Dropdown.Menu>
-    </Dropdown.Root>
-  )
-}`,
-						}}
-					/>
+				<div className={`${s.dxCol} ${s.dxDemos}`}>
+					<LiveCodeWindow code={CODE} />
+					<SwitchDemo />
 				</div>
 			</section>
 
-			<hr className={s.divider} />
-
-			{/* ── Section 4 · Full Capability Matrix ──────────────── */}
-			<section className={`${s.section} ${s.matrixSection}`}>
-				<p className={s.sectionLabel}>Wire UI vs the headless landscape</p>
-				<h2 className={s.sectionHeading}>Every feature, side by side</h2>
-				<p className={s.sectionSub}>
-					Honest comparison against the major headless component
-					libraries. Where we win, where we tie, and where the field
-					beats us.
-				</p>
-				<FeatureMatrix />
-				<p className={s.matrixFootnote}>
-					Data captured {METADATA.capturedAt}. {METADATA.note}{" "}
-					<a
-						href="https://github.com/wire-ui/wire-ui/issues/new?title=Benchmark+correction&body=Which+library+or+feature+needs+updating%3F%0A%0A"
-						target="_blank"
-						rel="noopener noreferrer"
-					>
-						Submit a correction →
-					</a>
-				</p>
+			{/* ── Editor tooling ───────────────────────────────────── */}
+			<section className={`${s.container} ${s.section} ${s.tooling}`}>
+				<h2 className={s.subheading}>
+					And it helps in your editor too.
+				</h2>
+				<div className={s.cards}>
+					{TOOLING.map((tool) => (
+						<a
+							key={tool.title}
+							href={`${REPO}/tree/main/packages/${tool.dir}`}
+							target="_blank"
+							rel="noopener noreferrer"
+							className={`${s.card} ${s.toolCard}`}
+						>
+							<div className={s.featureTitle}>{tool.title}</div>
+							<p className={s.cardText}>{tool.text}</p>
+						</a>
+					))}
+				</div>
 			</section>
 
-			<hr className={s.divider} />
+			{/* ── Comparison ───────────────────────────────────────── */}
+			<div
+				id="compare"
+				className={s.band}
+			>
+				<section className={`${s.container} ${s.section}`}>
+					<div className={s.sectionHead}>
+						<div className={s.eyebrow}>How we compare</div>
+						<h2 className={s.heading}>
+							Side by side with the libraries you already know.
+						</h2>
+						<p className={s.lede}>
+							These are all good libraries. Here is where we
+							differ, including the places where we don&apos;t.
+						</p>
+					</div>
+					<FeatureMatrix />
+					<p className={s.footnote}>
+						Data captured {METADATA.capturedAt}. Spot something
+						wrong?{" "}
+						<a
+							href={`${REPO}/issues/new?title=Benchmark+correction&body=Which+library+or+feature+needs+updating%3F%0A%0A`}
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							Tell us and we&apos;ll fix it.
+						</a>
+					</p>
+				</section>
+			</div>
 
-			{/* ── Section 5 · Community ────────────────────────────── */}
-			<section className={`${s.section} ${s.communitySection}`}>
-				<span className={s.communityEmoji}>👋</span>
-				<h2 className={s.sectionHeading}>
-					An active and friendly community
-				</h2>
-				<p className={s.sectionSub}>Join our fast-growing community</p>
-
-				<div className={s.communityCards}>
+			{/* ── Community ────────────────────────────────────────── */}
+			<section className={`${s.container} ${s.section} ${s.community}`}>
+				<div className={s.sectionHead}>
+					<h2 className={s.heading}>Come build it with us.</h2>
+					<p className={s.lede}>
+						Wire UI is open source and built in the open. Questions,
+						bug reports and pull requests are all welcome.
+					</p>
+				</div>
+				<div className={s.cards}>
 					<a
-						href="https://github.com/wire-ui/wire-ui"
+						href={REPO}
 						target="_blank"
 						rel="noopener noreferrer"
-						className={s.ghCard}
+						className={s.linkCard}
 					>
-						<div className={s.ghCardLeft}>
-							<div className={s.ghIcon}>
-								<GitHubIcon color="#fff" size={20} />
-							</div>
-							<div>
-								<div className={s.ghCardTitle}>GitHub</div>
-								<div className={s.ghCardSub}>
-									wire-ui/wire-ui
-								</div>
-							</div>
-						</div>
-						<span className={s.ghArrow}>→</span>
+						<span>
+							<span className={s.linkCardTitle}>GitHub</span>
+							<span className={s.linkCardSub}>
+								wire-ui/wire-ui
+							</span>
+						</span>
+						<ArrowIcon />
 					</a>
 					<a
 						href="https://x.com/wireuijs"
 						target="_blank"
 						rel="noopener noreferrer"
-						className={s.ghCard}
+						className={s.linkCard}
 					>
-						<div className={s.ghCardLeft}>
-							<div className={s.ghIcon}>
-								<XIcon size={18} />
-							</div>
-							<div>
-								<div className={s.ghCardTitle}>X (Twitter)</div>
-								<div className={s.ghCardSub}>@wireuijs</div>
-							</div>
-						</div>
-						<span className={s.ghArrow}>→</span>
+						<span>
+							<span className={s.linkCardTitle}>X</span>
+							<span className={s.linkCardSub}>@wireuijs</span>
+						</span>
+						<ArrowIcon />
 					</a>
+				</div>
+			</section>
+
+			{/* ── Closing call to action ───────────────────────────── */}
+			<section className={`${s.container} ${s.closing}`}>
+				<div className={s.closingCard}>
+					<div className={s.closingCopy}>
+						<h2 className={s.heading}>
+							Give your AI a component library it can actually
+							read.
+						</h2>
+						<p className={s.closingText}>
+							One install. Works with the assistant you already
+							use.
+						</p>
+					</div>
+					<div className={s.closingActions}>
+						<div className={`${s.install} ${s.closingInstall}`}>
+							<span className={s.installPrompt}>$</span>
+							npm i @wire-ui/react
+						</div>
+						<Link
+							href="/docs"
+							className={s.ctaLight}
+						>
+							Read the docs
+						</Link>
+					</div>
 				</div>
 			</section>
 
 			{/* ── Footer ───────────────────────────────────────────── */}
 			<footer className={s.footer}>
-				<span>wire-ui</span>
-				<span>MIT License © {new Date().getFullYear()}</span>
+				<div className={`${s.container} ${s.footerInner}`}>
+					<span>Wire UI</span>
+					<span>MIT License © {new Date().getFullYear()}</span>
+				</div>
 			</footer>
 		</div>
 	);
 }
 
 /* ── Icons ───────────────────────────────────────────────────── */
-function GitHubIcon({
-	color = "currentColor",
-	size = 16,
-}: {
-	color?: string;
-	size?: number;
-}) {
+function ArrowIcon() {
 	return (
 		<svg
-			width={size}
-			height={size}
-			viewBox="0 0 24 24"
-			fill={color}
+			width="20"
+			height="20"
+			viewBox="0 0 20 20"
+			fill="none"
+			stroke="currentColor"
+			strokeWidth="1.8"
+			strokeLinecap="round"
+			strokeLinejoin="round"
 			aria-hidden
 		>
-			<path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+			<path d="M4 10h12M11 5l5 5-5 5" />
 		</svg>
 	);
 }
@@ -552,34 +662,6 @@ function SolidIcon({ size = 16 }: { size?: number }) {
 				d="M114 115a45 45 0 00-48-15L4 120s53 40 94 30l3-1c17-5 23-21 13-34z"
 				fill="currentColor"
 			/>
-		</svg>
-	);
-}
-
-function NpmIcon({ size = 16 }: { size?: number }) {
-	return (
-		<svg
-			width={size}
-			height={size}
-			viewBox="0 0 24 24"
-			fill="currentColor"
-			aria-hidden
-		>
-			<path d="M0 7.334v8h6.666v1.332H12v-1.332h12v-8H0zm6.666 6.664H5.334v-4H3.999v4H1.335V8.667h5.331v5.331zm4 0v1.336H8.001V8.667h5.334v5.332h-2.669v-.001zm12.001 0h-1.33v-4h-1.336v4h-1.335v-4h-1.33v4h-2.671V8.667h8.002v5.331zM10.665 10H12v2.667h-1.335V10z" />
-		</svg>
-	);
-}
-
-function XIcon({ size = 16 }: { size?: number }) {
-	return (
-		<svg
-			width={size}
-			height={size}
-			viewBox="0 0 24 24"
-			fill="currentColor"
-			aria-hidden
-		>
-			<path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
 		</svg>
 	);
 }

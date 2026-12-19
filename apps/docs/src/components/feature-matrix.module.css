@@ -1,9 +1,9 @@
 .matrixWrap {
   overflow-x: auto;
   max-width: 100%;
-  border-radius: 12px;
-  border: 1px solid rgba(128, 128, 128, 0.15);
-  background: rgba(128, 128, 128, 0.02);
+  border-radius: 20px;
+  border: 1px solid var(--wl-line, rgba(128, 128, 128, 0.15));
+  background: var(--wl-bg, transparent);
 }
 
 .matrix {
@@ -59,14 +59,8 @@
 }
 
 .libCol[data-highlight] {
-  color: #8b5cf6;
+  color: var(--wl-accent-text, #6366f1);
   font-weight: 700;
-}
-
-.star {
-  color: #8b5cf6;
-  font-size: 0.75rem;
-  margin-left: 2px;
 }
 
 .valueCell {
@@ -74,7 +68,7 @@
 }
 
 .valueCell[data-highlight] {
-  background: rgba(99, 102, 241, 0.04);
+  background: rgba(99, 102, 241, 0.07);
 }
 
 .yes {
@@ -89,7 +83,7 @@
 }
 
 .valueCell[data-highlight] .yes {
-  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  background: #4f46e5;
   color: #fff;
 }
 
