@@ -110,7 +110,10 @@ export function MobileMenuButton({
 									<FrameworkSwitcher />
 								</div>
 							<a href="/docs" style={linkStyle} onClick={() => setOpen(false)}>
-								Learn
+								Docs
+							</a>
+							<a href="/docs/ai/mcp" style={linkStyle} onClick={() => setOpen(false)}>
+								Built for AI
 							</a>
 							<a href="/docs/components/accordion" style={linkStyle} onClick={() => setOpen(false)}>
 								Components

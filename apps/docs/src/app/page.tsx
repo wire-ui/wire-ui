@@ -1,16 +1,21 @@
-import Image from "next/image";
 import Link from "next/link";
-import { ThemeToggle } from "../components/theme-toggle";
+import { Geist, Geist_Mono } from "next/font/google";
+import { SiteNav } from "../components/site-nav";
 import { ScrambleText } from "../components/scramble-text";
 import { Hero3DWrapper } from "../components/hero-3d-wrapper";
 import { CharGridBg } from "../components/char-grid-bg";
 import { GitHubStars, NpmDownloads } from "../components/stats-badges";
-import { MobileMenuButton } from "../components/mobile-nav";
 import { AIPipeline } from "../components/ai-pipeline";
 import { LiveCodeWindow } from "../components/live-code-window";
 import { FeatureMatrix } from "../components/feature-matrix";
 import { METADATA } from "../data/benchmarks";
 import s from "./page.module.css";
+
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
+const geistMono = Geist_Mono({
+	subsets: ["latin"],
+	variable: "--font-geist-mono",
+});
 
 const FEATURES = [
 	{
@@ -47,62 +52,10 @@ const FEATURES = [
 
 export default function HomePage() {
 	return (
-		<div className={s.page}>
+		<div className={`${s.page} ${geist.variable} ${geistMono.variable}`}>
 			<CharGridBg className={s.pageBackground} />
 
-			{/* ── Nav ──────────────────────────────────────────────── */}
-			<nav className={s.nav}>
-				<Link href="/" className={s.navLogo}>
-					<Image
-						src="/images/logo/wire-ui-logo.svg"
-						alt="Wire UI"
-						width={28}
-						height={28}
-						className={s.navLogoImg}
-					/>
-					<span className={s.navLogoText}>Wire UI</span>
-				</Link>
-				<div className={s.navLinks}>
-					<Link href="/docs" className={s.navLink}>
-						Learn
-					</Link>
-					<Link
-						href="/docs/components/accordion"
-						className={s.navLink}
-					>
-						Components
-					</Link>
-					<a
-						href="https://www.npmjs.com/org/wire-ui"
-						target="_blank"
-						rel="noopener noreferrer"
-						className={`${s.navLink} ${s.navLinkGh}`}
-					>
-						<NpmIcon size={20} />
-					</a>
-					<a
-						href="https://x.com/wireuijs"
-						target="_blank"
-						rel="noopener noreferrer"
-						className={`${s.navLink} ${s.navLinkGh}`}
-					>
-						<XIcon size={18} />
-					</a>
-					<a
-						href="https://github.com/wire-ui/wire-ui"
-						target="_blank"
-						rel="noopener noreferrer"
-						className={`${s.navLink} ${s.navLinkGh}`}
-					>
-						<GitHubIcon size={20} />
-					</a>
-					<ThemeToggle className={s.themeToggle} />
-				</div>
-				<div className={s.mobileNav}>
-					<ThemeToggle className={s.themeToggle} />
-					<MobileMenuButton className={s.mobileMenuBtn} />
-				</div>
-			</nav>
+			<SiteNav />
 
 			{/* ── Section 1 · Hero ─────────────────────────────────── */}
 			<section className={s.hero}>
