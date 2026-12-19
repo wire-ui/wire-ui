@@ -10,7 +10,9 @@ import { defineConfig } from 'tsup'
 //   - dist/index.js    : the ts-server plugin entry point (CJS)
 //   - dist/metadata.js : the shared, side-effect-free metadata layer, consumed
 //                        by the VS Code extension (and future editor tooling)
-export default defineConfig({
+// In watch mode the output is left in place: wiping it while `turbo dev` starts
+// every watcher at once breaks the packages that bundle this one.
+export default defineConfig((options) => ({
   entry: {
     index: 'src/index.ts',
     metadata: 'src/metadata/index.ts',
@@ -18,7 +20,7 @@ export default defineConfig({
   format: ['cjs'],
   target: 'node20',
   outDir: 'dist',
-  clean: true,
+  clean: !options.watch,
   sourcemap: true,
   dts: true,
   external: ['typescript'],
@@ -26,4 +28,4 @@ export default defineConfig({
   // plugin can require() it and stays self-contained when a foreign editor's
   // tsserver loads it. (tsup externalizes `dependencies` by default.)
   noExternal: ['@wire-ui/mcp'],
-})
+}))

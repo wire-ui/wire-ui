@@ -6,13 +6,15 @@ import { defineConfig } from 'tsup'
 //                      consumed by the editor tooling (VS Code extension, TS
 //                      plugin, ESLint plugin). Ships type declarations; no
 //                      shebang so it imports cleanly.
-export default defineConfig([
+// In watch mode the output is left in place: wiping it while `turbo dev` starts
+// every watcher at once breaks the packages that bundle this one.
+export default defineConfig((options) => [
   {
     entry: ['src/index.ts'],
     format: ['esm'],
     target: 'node20',
     outDir: 'dist',
-    clean: true,
+    clean: !options.watch,
     banner: { js: '#!/usr/bin/env node' },
   },
   {
