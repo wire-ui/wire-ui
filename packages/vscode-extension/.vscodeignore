@@ -1,12 +1,37 @@
-# Source & config — only the bundled dist ships in the .vsix
+# What stays out of the .vsix. Everything not listed here ships, so this file
+# is the last thing between the repo and the Marketplace.
+#
+# Order matters: a later `!` negation re-includes what an earlier pattern
+# excluded. `!dist/**` used to sit below `**/*.map`, which quietly undid the
+# sourcemap exclusion and shipped a 548 KB map next to 397 KB of code.
+
+# Source & config — only the bundled dist ships
 src/**
+scripts/**
 node_modules/**
 tsconfig.json
 tsup.config.ts
+vitest.config.ts
 .vscode/**
-**/*.map
-**/*.ts
-!dist/**
 
-# Keep these out of the package
-CHANGELOG.md
+# One thing does ship from node_modules — the TypeScript plugin pack, without
+# which the extension has no completions, hover or diagnostics — but not by way
+# of this file: `vsce package --no-dependencies` ignores node_modules before
+# .vscodeignore is ever read, so a `!` negation here would do nothing. It is
+# added to the archive afterwards by scripts/vsix-add-ts-plugin-pack.mjs, and
+# src/package.test.ts opens the .vsix to check that it is in there.
+
+# Turbo writes its task logs into the package directory
+.turbo/**
+
+# Maintainer docs — README and CHANGELOG are the listing; this is not
+RELEASING.md
+
+# The bundle ships; its sourcemap does not — the map is larger than the code
+# it maps, and a published .vsix is not where we debug.
+dist/**/*.map
+
+# Nothing TypeScript: `dist` is JavaScript, and a blanket `!dist/**` would
+# re-include the sources excluded above.
+**/*.ts
+!dist/**/*.js
