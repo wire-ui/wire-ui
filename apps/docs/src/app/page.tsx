@@ -1,10 +1,8 @@
 import Link from "next/link";
 import { Geist, Geist_Mono } from "next/font/google";
 import { SiteNav } from "../components/site-nav";
-import { ScrambleText } from "../components/scramble-text";
-import { Hero3DWrapper } from "../components/hero-3d-wrapper";
-import { CharGridBg } from "../components/char-grid-bg";
-import { GitHubStars, NpmDownloads } from "../components/stats-badges";
+import { NpmDownloads } from "../components/stats-badges";
+import { CountUp } from "../components/count-up";
 import { AIPipeline } from "../components/ai-pipeline";
 import { LiveCodeWindow } from "../components/live-code-window";
 import { FeatureMatrix } from "../components/feature-matrix";
@@ -50,92 +48,239 @@ const FEATURES = [
 	},
 ];
 
+const delay = (seconds: number) =>
+	({ "--d": `${seconds}s` }) as React.CSSProperties;
+
+const COMPONENT_NAMES = [
+	["Accordion", "accordion"],
+	["Combobox", "combobox"],
+	["Command", "command"],
+	["Date Picker", "date-picker"],
+	["Dropdown", "dropdown"],
+	["Modal", "modal"],
+	["Popover", "popover"],
+	["Select", "select"],
+	["Slider", "slider"],
+	["Tabs", "tabs"],
+	["Toast", "toast"],
+	["Tooltip", "tooltip"],
+	["Tree View", "tree-view"],
+	["Virtualizer", "virtualizer"],
+];
+
+const tag = (name: string) => <i>{name}</i>;
+
+const DEMO_LINES: React.ReactNode[] = [
+	<>
+		<b>import</b> {"{ Dropdown }"} <b>from</b> {"'@wire-ui/react'"}
+	</>,
+	" ",
+	<>&lt;{tag("Dropdown.Root")}&gt;</>,
+	<>
+		{"  "}&lt;{tag("Dropdown.Trigger")}&gt;Account&lt;/
+		{tag("Dropdown.Trigger")}&gt;
+	</>,
+	<>
+		{"  "}&lt;{tag("Dropdown.Menu")}&gt;
+	</>,
+	'    <a href="/profile">Profile</a>',
+	'    <a href="/settings">Settings</a>',
+	<>
+		{"  "}&lt;/{tag("Dropdown.Menu")}&gt;
+	</>,
+	<>&lt;/{tag("Dropdown.Root")}&gt;</>,
+];
+
 export default function HomePage() {
+	const FRAMEWORKS = [
+		{ label: "React", pkg: "@wire-ui/react", icon: <ReactIcon /> },
+		{ label: "Vue", pkg: "@wire-ui/vue", icon: <VueIcon /> },
+		{ label: "Solid", pkg: "@wire-ui/solid", icon: <SolidIcon /> },
+	];
+
 	return (
 		<div className={`${s.page} ${geist.variable} ${geistMono.variable}`}>
-			<CharGridBg className={s.pageBackground} />
-
 			<SiteNav />
 
-			{/* ── Section 1 · Hero ─────────────────────────────────── */}
-			<section className={s.hero}>
-				<Hero3DWrapper className={s.heroCanvas} />
-
-				<div className={s.heroContent}>
-					<div className={s.heroBadge}>
-						<span>⚡</span>
-						AI-native · Unstyled · Compound components
+			{/* ── Hero ─────────────────────────────────────────────── */}
+			<section className={`${s.container} ${s.hero}`}>
+				<div className={s.heroCopy}>
+					<div className={`${s.heroBadge} ${s.rise}`}>
+						<span className={s.heroBadgeDot} />
+						Built for AI. Still made for people.
 					</div>
 
-					<h1 className={s.heroTitle}>
-						<ScrambleText text="The " />
-						<ScrambleText
-							text="AI-native"
-							delay={100}
-							className={s.heroTitleGradient}
-						/>
-						<ScrambleText text=" unstyled" delay={200} />
-						<br />
-						<ScrambleText text="primitives framework" delay={300} />
+					<h1
+						className={`${s.heroTitle} ${s.rise}`}
+						style={delay(0.08)}
+					>
+						Components your AI already knows how to use.
 					</h1>
 
-					<p className={s.heroSub}>
-						Headless, compound components with AI-integrated docs.
-						Zero CSS shipped — style everything through{" "}
-						<code>data-*</code> attributes that reflect interactive
-						state.
+					<p
+						className={`${s.heroSub} ${s.rise}`}
+						style={delay(0.16)}
+					>
+						Wire UI is a set of unstyled, accessible components for
+						React, Vue and Solid. It comes with an MCP server,
+						llms.txt and a SKILL.md, so the assistant in your editor
+						reads the real API instead of guessing at it.
 					</p>
 
-					<div className={s.heroCtas}>
-						<Link href="/docs" className={s.ctaPrimary}>
-							Get started →
+					<div
+						className={`${s.heroCtas} ${s.rise}`}
+						style={delay(0.24)}
+					>
+						<Link
+							href="/docs/getting-started"
+							className={s.ctaPrimary}
+						>
+							Get started
 						</Link>
-						<a
-							href="https://github.com/wire-ui/wire-ui"
-							target="_blank"
-							rel="noopener noreferrer"
-							className={s.ctaSecondary}
-						>
-							<GitHubIcon />
-							<span className={s.ctaBadge}>
-								★ <GitHubStars />
-							</span>
-						</a>
+						<div className={s.install}>
+							<span className={s.installPrompt}>$</span>
+							npm i @wire-ui/react
+						</div>
 					</div>
-					<div className={s.heroFrameworks}>
-						<a
-							href="https://www.npmjs.com/package/@wire-ui/react"
-							target="_blank"
-							rel="noopener noreferrer"
-							className={s.frameworkPill}
+
+					<div
+						className={`${s.heroFrameworks} ${s.rise}`}
+						style={delay(0.32)}
+					>
+						{FRAMEWORKS.map((fw) => (
+							<a
+								key={fw.pkg}
+								href={`https://www.npmjs.com/package/${fw.pkg}`}
+								target="_blank"
+								rel="noopener noreferrer"
+								className={s.frameworkPill}
+							>
+								{fw.icon}
+								{fw.label}
+								<span className={s.pillCount}>
+									<NpmDownloads pkg={fw.pkg} />
+								</span>
+							</a>
+						))}
+					</div>
+				</div>
+
+				<div
+					className={s.demoWrap}
+					aria-hidden
+				>
+					<div
+						className={`${s.demo} ${s.rise}`}
+						style={delay(0.2)}
+					>
+						<div className={s.demoPrompt}>
+							Build me an account menu with Wire UI
+							<span className={s.caret} />
+						</div>
+						<div
+							className={`${s.demoTool} ${s.rise}`}
+							style={delay(0.9)}
 						>
-							<ReactIcon /> React
-							<span className={s.ctaBadge}>
-								↓ <NpmDownloads pkg="@wire-ui/react" />
-							</span>
-						</a>
-						<a
-							href="https://www.npmjs.com/package/@wire-ui/vue"
-							target="_blank"
-							rel="noopener noreferrer"
-							className={s.frameworkPill}
+							<span className={s.demoToolTag}>MCP</span>
+							Reading the Dropdown docs from Wire UI
+							<svg
+								className={s.demoToolCheck}
+								width="16"
+								height="16"
+								viewBox="0 0 16 16"
+								fill="none"
+								stroke="currentColor"
+								strokeWidth="2"
+								strokeLinecap="round"
+								strokeLinejoin="round"
+							>
+								<path d="M3.5 8.5 6.5 11.5 12.5 5" />
+							</svg>
+						</div>
+						<pre className={s.demoCode}>
+							{DEMO_LINES.map((line, i) => (
+								<span
+									key={i}
+									className={s.rise}
+									style={delay(1.5 + i * 0.15)}
+								>
+									{line}
+								</span>
+							))}
+						</pre>
+						<div
+							className={`${s.demoNote} ${s.rise}`}
+							style={delay(3)}
 						>
-							<VueIcon /> Vue
-							<span className={s.ctaBadge}>
-								↓ <NpmDownloads pkg="@wire-ui/vue" />
-							</span>
-						</a>
-						<a
-							href="https://www.npmjs.com/package/@wire-ui/solid"
-							target="_blank"
-							rel="noopener noreferrer"
-							className={s.frameworkPill}
-						>
-							<SolidIcon /> Solid
-							<span className={s.ctaBadge}>
-								↓ <NpmDownloads pkg="@wire-ui/solid" />
-							</span>
-						</a>
+							Right parts, right props, first try. You add the
+							styles.
+						</div>
+					</div>
+					<div className={`${s.chip} ${s.chipTop}`}>data-state=&quot;open&quot;</div>
+					<div className={`${s.chip} ${s.chipBottom}`}>
+						aria-expanded=&quot;true&quot;
+					</div>
+				</div>
+			</section>
+
+			{/* ── Component marquee ────────────────────────────────── */}
+			<div className={s.marquee}>
+				<div className={s.marqueeTrack}>
+					{[0, 1].map((copy) =>
+						COMPONENT_NAMES.map(([name, slug]) => (
+							<Link
+								key={`${copy}-${slug}`}
+								href={`/docs/components/${slug}`}
+								className={s.marqueeItem}
+								aria-hidden={copy === 1 || undefined}
+								tabIndex={copy === 1 ? -1 : undefined}
+							>
+								{name}
+							</Link>
+						)),
+					)}
+				</div>
+			</div>
+
+			{/* ── Stats ────────────────────────────────────────────── */}
+			<section className={`${s.container} ${s.stats}`}>
+				<div>
+					<div className={s.statValue}>
+						<CountUp value={70} />
+					</div>
+					<div className={s.statLabel}>components</div>
+					<div className={s.statNote}>
+						Every one of them in all three frameworks.
+					</div>
+				</div>
+				<div>
+					<div className={s.statValue}>
+						<CountUp value={35} />
+					</div>
+					<div className={s.statLabel}>hooks</div>
+					<div className={s.statNote}>
+						The behaviour behind the components, on its own.
+					</div>
+				</div>
+				<div>
+					<div className={s.statValue}>
+						<CountUp value={3} />
+					</div>
+					<div className={s.statLabel}>frameworks</div>
+					<div className={s.statNote}>
+						React, Vue and Solid, kept in step.
+					</div>
+				</div>
+				<div>
+					<div
+						className={s.statValue}
+						data-accent=""
+					>
+						0
+					</div>
+					<div className={s.statLabel}>lines of CSS shipped</div>
+					<div className={s.statNote}>
+						This one stays at zero. The look is yours.
 					</div>
 				</div>
 			</section>
