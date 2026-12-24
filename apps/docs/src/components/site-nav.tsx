@@ -88,7 +88,7 @@ const MENUS: Menu[] = [
 					{
 						title: "VS Code extension",
 						desc: "Autocomplete, hover docs and snippets.",
-						href: `${REPO}/tree/main/packages/vscode-extension`,
+						href: "https://marketplace.visualstudio.com/items?itemName=wire-ui.wire-ui",
 						tile: "VS",
 						tone: "plain",
 					},

@@ -77,17 +77,17 @@ const FEATURES = [
 const TOOLING = [
 	{
 		title: "VS Code extension",
-		dir: "vscode-extension",
+		href: "https://marketplace.visualstudio.com/items?itemName=wire-ui.wire-ui",
 		text: "Autocomplete, hover docs and snippets for every component and hook.",
 	},
 	{
 		title: "ESLint plugin",
-		dir: "eslint-plugin",
+		href: `${REPO}/tree/main/packages/eslint-plugin`,
 		text: "Flags a part used outside its parent before it reaches review. It catches the AI's mistakes as well as yours.",
 	},
 	{
 		title: "TypeScript plugin",
-		dir: "typescript-plugin",
+		href: `${REPO}/tree/main/packages/typescript-plugin`,
 		text: "The same editor smarts for anything that runs tsserver.",
 	},
 ];
@@ -465,7 +465,7 @@ export default function HomePage() {
 					{TOOLING.map((tool) => (
 						<a
 							key={tool.title}
-							href={`${REPO}/tree/main/packages/${tool.dir}`}
+							href={tool.href}
 							target="_blank"
 							rel="noopener noreferrer"
 							className={`${s.card} ${s.toolCard}`}
