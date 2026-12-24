@@ -22,14 +22,14 @@ from the palette if the workspace isn't set up yet.
 
 ## Autocomplete that knows the component
 
-![data-state inside a Switch completes to checked and unchecked; inside an Accordion, to open and closed](assets/completions.gif)
+![data-state on a Toggle completes to on and off; on an Accordion.Item, to open and closed](assets/completions.gif)
 
 - **`data-*` attributes**, filtered to the ones that component actually exposes,
   each with its description.
-- **`data-state` values** per component — `checked`/`unchecked` for `Switch`,
+- **`data-state` values** per component — `on`/`off` for `Toggle`,
   `open`/`closed` for `Accordion` — read from the catalog, never hardcoded.
-- **Compound parts**: type `<Accordion.` and get `Root`, `Item`, `Trigger`,
-  `Content` with snippet bodies, `Root` first.
+- **Compound parts**: type `<Accordion.` and get `Root`, `Item`, `Trigger` and
+  `Content`.
 
 ## Hover docs
 

@@ -41,7 +41,7 @@ and convert with `ffmpeg -i in.webm -vf "fps=15,scale=900:-1" -f gif out.gif`
 | File | What it shows |
 | --- | --- |
 | `assets/hero.gif` | An empty `.tsx`. Type `wire-switch`, accept the snippet: the whole compound structure lands *and* the `@wire-ui/react` import appears at the top. Then inside `<Switch.Root`, type `data-` and let the attribute list open. This one carries the listing — make it the clearest. |
-| `assets/completions.gif` | Inside `<Switch.Root data-state="` the completion offers `checked` / `unchecked`; move to an `<Accordion.Item data-state="` and it offers `open` / `closed`. The point is that the same attribute completes differently per component. |
+| `assets/completions.gif` | Inside `<Toggle data-state="` the completion offers `on` / `off`; move to an `<Accordion.Item data-state="` and it offers `open` / `closed`. The point is that the same attribute completes differently per component. |
 | `assets/hover.gif` | Hover `<Accordion.Trigger>`: the parts table with `▸` on the hovered part, the `data-*` table with value enums, the docs link. Let it sit long enough to read. |
 | `assets/diagnostics.gif` | Write `<Input.Field />` with no `<Input.Root>` around it; the squiggle appears as you type and the message is legible on hover. Wrapping it in `<Input.Root>` clears it — showing the fix is what sells the feature. |
 
