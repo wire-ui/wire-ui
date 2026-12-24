@@ -12,12 +12,22 @@ same `.vsix`, built once — see
 
 ## One-time setup
 
-| Secret     | Where it comes from                                                                     |
-| ---------- | --------------------------------------------------------------------------------------- |
-| `VSCE_PAT` | Azure DevOps PAT for the `wire-ui` publisher, scope **Marketplace → Manage**, all orgs.  |
-| `OVSX_PAT` | open-vsx.org access token (Eclipse account), for the `wire-ui` namespace.               |
+**Marketplace** — no secret. The workflow publishes through Trusted Publishing
+(GitHub OIDC). On <https://marketplace.visualstudio.com/manage>, open the
+`wire-ui` publisher → **Trusted Publishing** → **Create**:
 
-Both live in the repo's Actions secrets. The Open VSX namespace is created by
+| Field | Value |
+| --- | --- |
+| Repository owner | `wire-ui` |
+| Repository | `wire-ui` |
+| Workflow | `release-extension.yml` |
+| Environment | leave empty |
+
+Renaming the workflow file breaks the policy. `npm run publish:vsce` only works
+inside that workflow, never locally.
+
+**Open VSX** — `OVSX_PAT` in the repo's Actions secrets: an open-vsx.org access
+token (Eclipse account) for the `wire-ui` namespace. The namespace is created by
 the workflow's first run; it is a no-op afterwards.
 
 ## Recording the listing GIFs

@@ -32,6 +32,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      # Lets vsce exchange a GitHub OIDC token for a Marketplace credential.
+      id-token: write
     steps:
       - uses: actions/checkout@v4
 
@@ -93,8 +95,6 @@ jobs:
       - name: Publish to the VS Code Marketplace
         if: startsWith(github.ref, 'refs/tags/') || inputs.publish
         working-directory: packages/vscode-extension
-        env:
-          VSCE_PAT: ${{ secrets.VSCE_PAT }}
         run: npm run publish:vsce
 
       # First publish only: the namespace has to exist before anything can be
