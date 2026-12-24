@@ -12,6 +12,7 @@
   <a href="https://www.npmjs.com/package/@wire-ui/react"><img src="https://img.shields.io/npm/v/@wire-ui/react?style=flat-square&label=%40wire-ui%2Freact&colorA=0a0a0a&colorB=0a0a0a" alt="@wire-ui/react npm version" /></a>
   <a href="https://www.npmjs.com/package/@wire-ui/vue"><img src="https://img.shields.io/npm/v/@wire-ui/vue?style=flat-square&label=%40wire-ui%2Fvue&colorA=0a0a0a&colorB=0a0a0a" alt="@wire-ui/vue npm version" /></a>
   <a href="https://www.npmjs.com/package/@wire-ui/solid"><img src="https://img.shields.io/npm/v/@wire-ui/solid?style=flat-square&label=%40wire-ui%2Fsolid&colorA=0a0a0a&colorB=0a0a0a" alt="@wire-ui/solid npm version" /></a>
+  <a href="https://marketplace.visualstudio.com/items?itemName=wire-ui.wire-ui"><img src="https://img.shields.io/badge/VS%20Code-Wire%20UI-blue?style=flat-square&colorA=0a0a0a&colorB=0a0a0a" alt="Wire UI for VS Code" /></a>
   <a href="https://github.com/wire-ui/wire-ui/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square&colorA=0a0a0a&colorB=0a0a0a" alt="MIT license" /></a>
 </p>
 
@@ -42,6 +43,16 @@ Wire UI is an AI-native, headless component library. Every component ships with 
 | [`@wire-ui/solid`](./packages/solid) | [![npm](https://img.shields.io/npm/v/@wire-ui/solid?style=flat-square)](https://www.npmjs.com/package/@wire-ui/solid) | AI-native unstyled component library (SolidJS 1.9) |
 | [`@wire-ui/mcp`](./packages/mcp)     | [![npm](https://img.shields.io/npm/v/@wire-ui/mcp?style=flat-square)](https://www.npmjs.com/package/@wire-ui/mcp)     | MCP server for AI-assisted Wire UI workflows      |
 
+## VS Code extension
+
+[Wire UI for VS Code](https://marketplace.visualstudio.com/items?itemName=wire-ui.wire-ui) adds `data-*` autocomplete, hover docs, snippets, and lints for React, Vue, and Solid.
+
+```bash
+code --install-extension wire-ui.wire-ui
+```
+
+![Typing wire-switch in VS Code expands the full Switch structure, then data- completes its attributes](./packages/vscode-extension/assets/hero.gif)
+
 ## Repository structure
 
 ```
@@ -52,7 +63,8 @@ wire-ui/
     ├── react/         # @wire-ui/react — React 19 component library
     ├── vue/           # @wire-ui/vue — Vue 3 component library
     ├── solid/         # @wire-ui/solid — SolidJS 1.9 component library
-    └── mcp/           # @wire-ui/mcp — MCP server for AI integration
+    ├── mcp/           # @wire-ui/mcp — MCP server for AI integration
+    └── vscode-extension/  # wire-ui.wire-ui — VS Code extension
 ```
 
 ## Documentation
