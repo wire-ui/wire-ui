@@ -40,7 +40,21 @@ function run(command, args) {
 }
 
 run(process.execPath, [path.join(packageRoot, "scripts/ts-plugin-pack.mjs")]);
-run(binary("vsce"), ["package", "--no-dependencies", "--out", out]);
+// vsce ignores `repository.directory` and resolves the README's relative links
+// against the repo root, where none of this package's files are — every demo on
+// the listing would 404.
+const repository = "https://github.com/wire-ui/wire-ui";
+const directory = "packages/vscode-extension";
+run(binary("vsce"), [
+	"package",
+	"--no-dependencies",
+	"--baseImagesUrl",
+	`${repository}/raw/HEAD/${directory}`,
+	"--baseContentUrl",
+	`${repository}/blob/HEAD/${directory}`,
+	"--out",
+	out,
+]);
 run(process.execPath, [
 	path.join(packageRoot, "scripts/vsix-add-ts-plugin-pack.mjs"),
 	out,
